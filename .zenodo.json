@@ -1,0 +1,181 @@
+{
+  "title": "Beyond 0.19, Toward 0.18: Polynomial-Time Approximation of Bimatrix Nash Equilibria",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-20",
+  "creators": [
+    {
+      "name": "Atashbar, Tohid",
+      "orcid": "0009-0006-9907-2777"
+    }
+  ],
+  "description": "<p>We give a deterministic polynomial-time algorithm that finds an additive 0.18825-approximate Nash equilibrium of any explicitly listed rational bimatrix game with payoffs in [0,1]. The algorithm extends the security test and repair of Cogentic and the transposed tests, nested windows and averaging argument of Wu and Peng. The proof is computer-assisted and has not been peer reviewed or formally verified. When one player fixes a strategy, a linear program either finds a pair that can be repaired or returns a response that witnesses failure against every opposing action. The algorithm tests a mixture of two successive responses and stores it for later queries. To prove that a test must succeed, we use averages over longer windows to estimate where a payoff difference is positive on shorter windows. A rational certificate covering 83 intervals completes the argument. The time bound is theoretical: its constants, including the degree of the polynomial, are astronomically large. We also give games at target 0.18 on which arbitrary strict separation can sustain failure for the full search horizon, while maximizing the same linear program leads to success at the second fixed-row query. This separates two witness rules and leaves the general 0.18 guarantee open.</p><p><strong>How this work was carried out.</strong> The modeling work in this paper was carried out by the author with the use of two AI systems, Astra 6.3 (OpenAI) and Claude Fable 5.2 (Anthropic), along with his own AI modeling tool, Economic Modeling Studio (\"The Studio\"), https://github.com/tatashbar/Economic-Modeling-Studio, under the author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage, decided which results to pursue and set the standards of verification. Under that direction the results, their proofs, the certificate, the programs and the first version of the text were obtained with Astra; separate checks, made with Claude Fable 5.2, went through the proofs, reran the programs and recomputed the scalar part of the certificate with a separately written program (the price subproblem at sampled slopes only), and led to corrections. Before this first public version: the credit to Wu and Peng (2026) and to Cogentic for the parts of the algorithm and of its analysis that are theirs was stated in Section 3; the form of the time bound, a polynomial of astronomically large fixed degree, was stated; the uniqueness claim for the maximizing profile of Theorem 2 was removed; what the regression tests cover was stated exactly; the payoffs of the games of Section 7.1 were stated unambiguously; references were corrected against their sources; and citations of unpublished notes were replaced by pointers to the files of the repository. The author has read the statements of the results and followed the overall structure of the proofs, but has not checked every argument line by line. The line-by-line verification was delegated to a second AI system, Claude Fable 5.2, which checked the arguments in separate readings and corrected them where needed. The author is responsible for the content and for any errors. The results have not yet been peer reviewed.</p><p>Not yet peer reviewed.</p><p>The programs, the certificate and the saved outputs are at https://github.com/tatashbar/beyond-019-toward-018-bimatrix-nash-approximation in the folder code/; README.md gives the commands. The main check needs only Python 3 with its standard library. A few files come from other authors and keep their own licences (the certificate checker of Wu and Peng and its MIT License, and data credited to Davit Gondauri under CC BY 4.0); parts of Section 3 of the paper adapt text and formulas of Wu and Peng under their MIT License; see THIRD_PARTY.md.</p><p>The views expressed are those of the author and do not necessarily represent the views of the IMF, its Executive Board, or IMF management.</p><p>Licence: paper, text and saved outputs of the author CC BY 4.0; programs of the author MIT; third-party material under its own licence.</p>",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "bimatrix games",
+    "approximate Nash equilibrium",
+    "additive regret",
+    "linear programming",
+    "computer-assisted proof"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.1145/1516512.1516516",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1145/3606697",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.4230/LIPIcs.ESA.2022.41",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1109/FOCS.2016.35",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/j.tcs.2008.12.031",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/978-3-642-97881-4",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.2610.25524",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.2609.33471",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.0704.1678",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.1606.04550",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.2204.11525",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.2610.05317",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.2612.00811",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.2612.12219",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/j.ins.2024.121783",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1145/779928.779933",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1080/15427951.2008.10129172",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24605322",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24614867",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24625807",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24633661",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25022180",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25370009",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25212806",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25439516",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/google-research/google-research/blob/49cfe083b61d9b72a1676c65afcb4f5ce6a90c86/cogentic_research_papers/bimatrix_nash_equilibrium/paper.pdf",
+      "relation": "cites",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/hhaa0716/dual-feedback-bimatrix-games/tree/6b4f21bde246bf69a593820526c0687d8b2c5c31",
+      "relation": "cites",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/zxcipo753/bimatrix-epsilon-nash-01938/tree/ca769579d467e4548ca029cb56bf7c0e7779d912",
+      "relation": "cites",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://airr.science/papers/ARR-2026-5N6JS427YN8X7R1F/versions/v2/",
+      "relation": "cites",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://hexagonmath.org/2612.01015v1",
+      "relation": "cites",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/tatashbar/beyond-019-toward-018-bimatrix-nash-approximation",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    }
+  ],
+  "version": "1.0",
+  "language": "eng"
+}

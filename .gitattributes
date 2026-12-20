@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.pdf binary
+*.zip binary
+# keep the programs, data and archives byte for byte (SHA256SUMS)
+code/** -text

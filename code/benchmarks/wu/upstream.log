@@ -1,0 +1,29 @@
+ 1: 203 dual intervals, 64 boxes, depth 14
+ 2: 112 dual intervals, 57 boxes, depth 12
+ 3: 93 dual intervals, 53 boxes, depth 11
+ 4: 39 dual intervals, 61 boxes, depth 11
+ 5: 39 dual intervals, 57 boxes, depth 12
+ 6: 32 dual intervals, 45 boxes, depth 9
+ 7: 32 dual intervals, 49 boxes, depth 8
+ 8: 31 dual intervals, 50 boxes, depth 8
+ 9: 34 dual intervals, 66 boxes, depth 9
+10: 35 dual intervals, 90 boxes, depth 10
+11: 46 dual intervals, 104 boxes, depth 11
+12: 42 dual intervals, 125 boxes, depth 12
+13: 46 dual intervals, 156 boxes, depth 14
+14: 49 dual intervals, 190 boxes, depth 15
+15: 46 dual intervals, 192 boxes, depth 15
+16: 49 dual intervals, 197 boxes, depth 15
+17: 49 dual intervals, 194 boxes, depth 15
+18: 43 dual intervals, 183 boxes, depth 14
+19: 49 dual intervals, 163 boxes, depth 14
+20: 47 dual intervals, 157 boxes, depth 13
+21: 47 dual intervals, 139 boxes, depth 12
+22: 47 dual intervals, 129 boxes, depth 12
+23: 35 dual intervals, 119 boxes, depth 12
+24: 33 dual intervals, 100 boxes, depth 11
+25: 33 dual intervals, 81 boxes, depth 10
+26: 27 dual intervals, 52 boxes, depth 8
+27: 23 dual intervals, 31 boxes, depth 6
+28: 26 dual intervals, 37 boxes, depth 7
+PASS: epsilon=969/5000, 1387 dual intervals, 2941 rational boxes; window error 210013223223883244581/1048576000000000000000000000 < 1/50000

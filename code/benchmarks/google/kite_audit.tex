@@ -1,0 +1,101 @@
+\subsection{An independent check of the Cogentic scalar certificate}
+\label{sec:kite-audit}
+
+This check starts at displays (4.1)--(4.8) of the Cogentic manuscript.
+It replaces the case analysis of Lemmas 5.2 and 5.4. It does not
+establish the preceding reduction from a failed algorithmic run.
+Use $x=c_1$, $y=c_2$, $z,x,y\in[1/4,4]$, and $[u]_+=\max(u,0)$.
+Put $f=\min(9/5,\max(1,(4z+1)/5))$,
+$A=y+fx-2f$ and $B=y-fx$. Then
+\begin{align*}
+ J&=\tfrac1{16}\int_0^1[(1-t)A+tB]_+\,dt,\\
+ F&=\frac{fx-y}{8}
+ +\frac{3(y+fx)^2+[A]_+^2-4[B]_+^2}{64f}
+ +J+\frac{[y-x]_+^2}{16}-\frac{fx^2+y^2}{10},\\
+ \Lambda&=\frac f8+\frac{3(y+fz)+[y+fz-2f]_++4[y-fz]_+}{32}
+ -\frac{[y-z]_+}8-\frac{fz}5\\
+ &\qquad +\frac f{128}\min(1,8[z-7/8]_+)
+       (1+\min(1,4[y-z]_+)),\\
+ H&=F-\Lambda(x-z)-(1/8-y/80)(z-y)+E.
+\end{align*}
+Here $E=5f/6144$ above $z=7/8$ and $5/1536$ otherwise, except that
+for $z\le3/4$ we take the smaller of $5/1536$ and
+$(5/162)((x+y)/2-1/4)^3$. The cubic already exceeds the constant
+when $x+y>2$. Integrating gives $J=([A]_++[B]_+)/32$ if $AB\ge0$
+and $\max(A,B)^2/(32|A-B|)$ otherwise. The two-panel trapezoid
+bound of Proposition 4.1(1) follows from convexity in $t$, but using
+it uniformly would fail here. At $(31/100,1/4,37/100)$ the exact $H$
+is $-4289/2400000$ and its trapezoid substitute is $-509/2400000$,
+above $-1/3000$.
+
+\paragraph{Interpolation argument.}
+Split the $z$ axis at $3/4,7/8,1,2$ and check both closed formulas
+at each endpoint. On the first strip, bound the two choices of $E$
+separately and keep the smaller box bound. For a box write
+$w_z,w_x,w_y$ for its widths, $F_*=\max f$, and
+$R_*=\max|x-z|$. The following are bounds for the magnitude of
+negative second derivatives away from switches.
+\[
+ C_x=13F_*/40,\qquad C_y=7/20,\qquad
+ C_z=(1/4,1/4,4,10,4)_j
+ \quad\text{on strip }j\text{.}
+\]
+Indeed $J$ is separately convex since its integrand is the positive
+part of a separately affine function there. The two allowed formulas
+for $E$ are separately convex. The $x,y$ bounds charge the negative
+quadratic terms and the negative squared hinge only. For $z$ the
+positive squares divided by $f$ are convex perspectives, and the
+negative hinge $-[B]_+^2/(16f)$ costs at most
+$y^2(f')^2/(8f^3)\le 1.28$ on $[1,2]$ and zero elsewhere.
+The cost for $-\Lambda(x-z)$ is at most
+$2|\Lambda_z|+(15/4)|\Lambda_{zz}|$.
+On the first two strips the $[y-z]_+$ terms cancel and
+$|\Lambda_z|\le17/160$, $\Lambda_{zz}=0$.
+On the third strip the extra product costs at most $20/128$ in the
+first derivative and $1/2$ in the second. On $[1,2]$,
+$|(fz)'|\le 17/5$, $|(f(z-2))'|\le9/5$, and $f'=4/5$ give
+$|\Lambda_z|\le3/2$ and $|\Lambda_{zz}|\le1$
+by the product rule. On the last strip $|\Lambda_z|\le1$ and
+$\Lambda_{zz}=0$. These estimates suffice for the displayed bounds.
+
+The remaining possible downward jumps in first derivatives come
+from $-\Lambda(x-z)$. For each argument in the following table
+whose range strictly straddles zero, add the indicated pair to
+$(D_z,D_y)$, initially $(0,0)$. Each range has extreme values at
+box corners by monotonicity.
+\[
+\begin{array}{c|c|cc}
+ \text{argument}&\text{strips}&D_z&D_y\\ \hline
+ y+f(z-2)&1\text{--}5&2/32&1/32\\
+ y-fz&4\text{--}5&4/8&1/8\\
+ y-z&4\text{--}5&1/8&1/8\\
+ y-z&3\text{--}5&1/16&1/16\\
+ y-z-1/4&3\text{--}5&1/16&1/16
+\end{array}
+\]
+These entries bound the changes of the corresponding derivatives of
+$\Lambda$, using $4f/128\le1/16$ for the last two. Set $D_x=0$.
+Along each coordinate, adding a quadratic of curvature $C_i$ and
+positive hinges at the downward jumps makes the function convex.
+A hinge of slope change $d$ exceeds its own graph by at most $dw_i/4$
+under chord interpolation. The quadratic has interpolation error
+at most $C_i w_i^2/8$. Thus successive interpolation gives the upper bound
+\[
+ \max_{\rm corners}H+
+ \sum_{i\in\{z,x,y\}}
+ \left(\frac{C_i w_i^2}{8}+\frac{R_*D_i w_i}{4}\right)
+\]
+for each chosen formula. The checker bisects the coordinate with
+largest error term whenever the bound exceeds $-1/3000$.
+Both closed children must pass. The five strips require
+$172,81,155,3121,514$ boxes, respectively, with maximum depth 18.
+
+Finally for $K=3\cdot 2^{56}$ the inequality
+$1+\ln K<59<K2^{-50}$ follows from $\ln 2<1$ and $\ln 3<2$.
+The error in Proposition 4.1(2) at the parameters of Theorem 5.5
+is smaller than
+\[
+ 6\cdot 2^{-24}+360\cdot 2^{-30}+450\cdot64^{-20}
+    +16600/K+600\cdot2^{-25}<2^{-14}<1/3000.
+\]
+The checker verifies these rational comparisons as well.

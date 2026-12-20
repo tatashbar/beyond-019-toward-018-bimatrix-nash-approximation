@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Beyond 0.19, Toward 0.18: Polynomial-Time Approximation of Bimatrix Nash Equilibria"
+authors:
+  - family-names: "Atashbar"
+    given-names: "Tohid"
+    orcid: "https://orcid.org/0009-0006-9907-2777"
+version: "1.0"
+date-released: "2026-12-20"
+license: CC-BY-4.0
+repository-code: "https://github.com/tatashbar/beyond-019-toward-018-bimatrix-nash-approximation"
+abstract: "We give a deterministic polynomial-time algorithm that finds an additive 0.18825-approximate Nash equilibrium of any explicitly listed rational bimatrix game with payoffs in [0,1]. The algorithm extends the security test and repair of Cogentic and the transposed tests, nested windows and averaging argument of Wu and Peng. The proof is computer-assisted and has not been peer reviewed or formally verified. When one player fixes a strategy, a linear program either finds a pair that can be repaired or returns a response that witnesses failure against every opposing action. The algorithm tests a mixture of two successive responses and stores it for later queries. To prove that a test must succeed, we use averages over longer windows to estimate where a payoff difference is positive on shorter windows. A rational certificate covering 83 intervals completes the argument. The time bound is theoretical: its constants, including the degree of the polynomial, are astronomically large. We also give games at target 0.18 on which arbitrary strict separation can sustain failure for the full search horizon, while maximizing the same linear program leads to success at the second fixed-row query. This separates two witness rules and leaves the general 0.18 guarantee open."
+keywords:
+  - "bimatrix games"
+  - "approximate Nash equilibrium"
+  - "additive regret"
+  - "linear programming"
+  - "computer-assisted proof"
