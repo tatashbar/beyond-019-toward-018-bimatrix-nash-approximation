@@ -1,7 +1,7 @@
 # Beyond 0.19, Toward 0.18: Polynomial-Time Approximation of Bimatrix Nash Equilibria
 
 Tohid Atashbar. Version 1.0.1, 20 December 2026. Not yet peer reviewed.
-DOI for all versions: [10.5281/zenodo.25448540](https://doi.org/10.5281/zenodo.25448540); DOI of version 1.0: [10.5281/zenodo.25448541](https://doi.org/10.5281/zenodo.25448541).
+DOI for all versions: [10.5281/zenodo.25448540](https://doi.org/10.5281/zenodo.25448540); DOI of version 1.0.1: [10.5281/zenodo.25454046](https://doi.org/10.5281/zenodo.25454046); DOI of version 1.0: [10.5281/zenodo.25448541](https://doi.org/10.5281/zenodo.25448541).
 
 ## What this is
 
