@@ -1,0 +1,18 @@
+#!/bin/sh
+set -eu
+unset FROM TO
+cd "$(dirname "$0")"
+. ./params
+export CERT_WORKERS=4
+mkdir -p logs
+pids=""
+for CERT_RANK in 0 1 2 3;do
+ export CERT_RANK
+ python3 -B -u certify.py "$@" >logs/a$CERT_RANK 2>&1 &
+ pids="$pids $!"
+ python3 -O -B -u independent_sec.py "$@" >logs/b$CERT_RANK 2>&1 &
+ pids="$pids $!"
+done
+bad=0
+for pid in $pids;do wait "$pid" || bad=1;done
+[ "$bad" = 0 ] && python3 -B collect.py

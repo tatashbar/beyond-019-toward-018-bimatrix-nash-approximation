@@ -1,7 +1,7 @@
 """Short exact witness checks for the four-row delay example."""
 from fractions import Fraction as F
 
-r = F(753,4000)
+r = F(18630,100000)
 q = r/(1-r)
 v = F(2,5)
 R = [(v,v,v), (0,1,0), (0,0,1), (0,0,0)]
@@ -43,5 +43,5 @@ if __name__ == '__main__':
     h=F(1,10**40)
     require(1<N<7383*10**36 and h*(N-1+F(B,B-1))<d)
     require(N<10**40//2 and q+F(5,B)<F(44999,100000))
-    require(F(1,1000)<r*q and b-2*(1-min_mass+F(1,835))>r)
+    require(F(12,1000)<r*q and b-2*(1-min_mass+F(12,480))>r)
     print('PASS. First',str(B)+'^'+str(N),'literal rounds fail.')

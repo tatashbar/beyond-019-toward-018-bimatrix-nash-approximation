@@ -1,0 +1,30 @@
+PASS. Appendix matches all 128 records.
+PASS. Exact regret tests, including ties, invalid profiles and threshold.
+PASS. First 4611686018427387904^9999999999999999999999999999999999999 literal rounds fail.
+Confirmed failed scalar lower bound above 2995 billionths at 11498233/20237392 1/2 87/200
+0 0 0 16344415 17143553 17942691
+0 0 1/50 16344456 17224293 18104131
+0 197/200 0 11176950 14806412 17942691
+0 197/200 1/50 11176990 14887152 18104131
+91/100 91/100 0 407611 445261 486781
+91/100 91/100 1/50 407652 526001 648221
+91/100 197/200 0 14150 267306 486781
+91/100 197/200 1/50 14190 348046 648221
+Independent quadratic minimum in billionths rounded down 14150
+18673/100000 floor of lower estimate in billionths -139153
+933/5000 floor of lower estimate in billionths -20888
+373/2000 floor of lower estimate in billionths 70125
+93/500 floor of lower estimate in billionths 525705
+18599/100000 floor of lower estimate in billionths 534826
+PASS 310 exact differential tests for the two price formulas
+Verified 128 row settings and 120 rational cases for each bound against exhaustive lattice masks.
+Conditional threshold tests: 1344
+Sign masks, unequal bounds: 15360 54
+Diagonal 93/500 234806088188967039798707519271399091608860517276736282690937964428504703820774685852004304635196487/4794457513362756885957468609726957197561457902983868438811755635678710937500000000000000000000000000000 floor in billionths 48974
+Diagonal 3721/20000 4692943259288457137332451240683574017728368781075658090323293511316069542928631117433570601800985594947066529/345289778536542986865148562511992274686891069077619416670158491121039983019672851562500000000000000000000000000000 floor in billionths 13591
+Signed suffix checks 7020 vertices 6
+60 15/16 1 prefix estimates before/after in billionths (floor) 61831 -45410 best length .065
+60 1 17/16 prefix estimates before/after in billionths (floor) 77946 -29294 best length .065
+309/250 309/250 93/80 former, additional lines alone, integral alone, both (floor in billionths) 16484 -24496 -51782 -60468
+29/20 69/50 93/80 former, additional lines alone, integral alone, both (floor in billionths) 85788 2521 17521 -33451
+Exact moving-switch identity and variance checks 2808

@@ -1,80 +1,63 @@
 # Programs and data
 
-This folder holds the programs, data and saved outputs of the paper *Beyond 0.19, Toward 0.18: Polynomial-Time Approximation of Bimatrix Nash Equilibria* (`../paper/beyond_019_toward_018.pdf`). Section numbers below are those of the paper. Theorem 1 gives a deterministic polynomial-bit-time construction of independent rational strategies with both additive regrets at most 753/4000 = 0.18825 on explicitly given rational bimatrix games with entries in [0,1]. Section 6 treats the tail optimization separately. Section 7 compares admissible and optimizing witnesses and gives a large fixed delay. Appendix A records the dated sources and the checks of earlier work. Appendix B prints all 83 rows of the certificate.
+This folder holds the programs, data and saved outputs of the paper *Beyond 0.19, Toward 0.18: Polynomial-Time Approximation of Bimatrix Nash Equilibria*, version 1.1 (`../paper/beyond_019_toward_018.pdf`). Section and annex numbers below are those of the paper. Theorem 1 gives a deterministic polynomial-bit-time construction of independent rational strategies with both additive regrets at most 1863/10000 = 0.18630 on explicitly given rational bimatrix games with entries in [0,1]. Section 4 outlines the proof and Annex A gives it in full. Annex B gives the tests of the new estimates, two earlier failed attempts and two obstructions, Annex C the running-time example and the exact-search test, and Annex E prints all 128 rows of the certificate.
+
+The folders `proof/` and `search/` are kept exactly as they were produced with the new calculation. The LaTeX sources of the working draft of that calculation are not included, except `proof/table.tex`, the printed certificate table that `display.py` compares with `bands.txt`; the paper in `../paper/` is the text of record, and its Annex E is typeset from that table.
 
 ## Check the main result
 
 Use a writable copy. From this folder (`code/`) run
 
     sha256sum -c SHA256SUMS
-    sh proof/check.sh > replay.log
-    diff -u proof/replication.log replay.log
+    sh proof/check.sh
 
-On Windows compare the outputs with `diff --strip-trailing-cr`.
+Verify the digests first, because a new check replaces the saved logs in `proof/logs/`, `proof/certify.log`, `proof/independent.log` and `proof/tests.log`.
 
-The main checks require only a POSIX shell and the Python standard library. The recorded run used CPython 3.12.16 on Linux. The checks need Python 3.10 or later. Run them as written; `python3 -I` stops the import of mixed.py, price_sec.py and startup.py. Approximate run times on an ordinary desktop: `certify.py` about 3 minutes, the independent verifier `independent_sec.py` 5 to 7 minutes, the scalar audit `audit_scalar.py` about 1.5 minutes, the other steps of `proof/check.sh` well under a minute together, `parallel/check.sh` about 7 minutes, and the kept checks of the earlier calculation in `prior/regret-018875/` about 6 minutes. No LP solver, network or external data is needed. The verifiers implement the proof checks. The game algorithm is specified mathematically in Section 3. A run of it to its theoretical time limit would be impractical.
+The main checks require only a POSIX shell and the Python standard library. The recorded run used CPython 3.12.16. The checks need Python 3.10 or later. No LP solver, network or external data is needed. The verifiers implement the proof checks. The game algorithm is specified mathematically in Section 3. A run of it to its theoretical time limit would be impractical.
 
-`proof/check.sh` runs, in this order, `data_check.py`, `regrets.py`, `delay.py`, `startup.py`, `optimal.py`, `shift_tests.py`, `extra_checks.py`, `obstruction.py`, and then the three verifiers `certify.py` (with `mixed.py`), `independent_sec.py` (with `price_sec.py`) and `audit_scalar.py`, with the parameters listed in the script.
+`proof/check.sh` runs `proof/prelim` and then `proof/runfast`.
 
-The two full verifiers use the same analytic reduction and rational data. They can use floating point to propose slope multipliers. Only exact rational comparisons can certify acceptance. A failed check returns a nonzero exit code. Different proposal paths can change subdivision counts across systems. The column "Price leaves" gives the number of accepted slope intervals of the price check; the program output uses the same name.
+- `proof/prelim` reads the constants of the paper from `proof/params` and runs `display.py` (the printed table `table.tex` against `bands.txt`), `regrets.py`, `delay.py`, `reject_low.py`, `obstruction.py`, `obstruction_alt.py`, `stress.py` at the five targets of Annex B.3, `compare_prices.py`, `check_forecast.py`, `auditforecast.py`, `diag.py`, `suffix_test.py`, `prefix_comparison.py`, `suffix_comparison.py` and `integral_test.py`.
+- `proof/runfast` reads `proof/params` and runs the two verifiers, `certify.py` (with `newprice.py`, `lowprice.py`, `joint.py` and `forecast.py`) and `independent_sec.py` (with `price_sec.py`, `low_sec.py`, `joint_sec.py` and `forecast_sec.py`), with four workers each, and then the collector `collect.py`, which requires exactly one successful record per band from each verifier and rejects any upper bound above -1000 billionths.
 
-| Check | Price leaves | Accepted boxes | Maximum depth | Largest ceiling in billionths |
+**The constants of the paper are in `proof/params`.** `certify.py` has built-in default values that differ from the paper; it checks the certificate of the paper only when `proof/params` has been read, as `prelim` and `runfast` do. To run one process at a time, from `proof/`:
+
+    unset CERT_WORKERS CERT_RANK
+    . ./params
+    python3 -B certify.py "$@"
+    python3 -B -O independent_sec.py "$@"
+
+The two verifiers use the same analytic reduction and rational data. They can use floating point to propose multipliers. Only exact rational comparisons can certify acceptance. A failed check returns a nonzero exit code. Different proposal paths can change subdivision counts across systems.
+
+| Check | Closed price intervals | Scalar boxes | Maximum depth | Largest upper bound in billionths |
 |---|---:|---:|---:|---:|
-| `certify.py` with `mixed.py` | 10,979 | 11,188 | 19 | -1011 |
-| `independent_sec.py` with `price_sec.py` | 10,970 | 11,188 | 19 | -1011 |
-| `audit_scalar.py` | not checked (scalar part only) | 11,721 | 19 | -1027 |
+| `certify.py` | 40,504 | 34,854 | 18 | -1005 |
+| `independent_sec.py` | 38,390 | 34,854 | 18 | -1005 |
 
-The required ceiling is -1000. The analytic error is less than 7.473 billionths. The first program integrates sorted affine envelopes using tangent bounds. The independent version uses active intervals, exact trapezoids and Bernstein coefficients. The scalar audit uses larger curvature constants and a different quartic estimate. The check script shows every parameter. It runs the independent verifier with Python optimization (`-O`) on purpose, to test that its explicit checks remain in force.
+The required bound is -1000. The analytic error is less than 8 billionths. The price-interval counts in the table are those of the recorded logs. A complete re-run of the published programs on the published data (CPython 3.11, Windows), made for version 1.1, passed all 128 bands in both programs with the same 34,854 boxes, maximum depth 18 and bound -1005, and gave 42,035 and 39,923 price intervals; the difference is confined to bands 40 to 50. The number of price intervals depends on subdivision points proposed in floating point, and every interval is accepted by exact rational comparison; the cause of the difference was not determined. The two programs differ only at band 127 in the rounded outputs (-99884 and -99883 billionths). The independent verifier is run with Python optimization (`-O`) on purpose, to test that its explicit checks remain in force.
 
 ### Data and smaller checks
 
-Each row in `proof/bands.txt` has 13 rational fields.
+Each row in `proof/bands.txt` has 18 rational fields, and 20 on the first two labels (rows 1 to 39), in the order of Table 1 of the paper:
 
-    upper F1 F2 kappa p rho nu omega Q K0 C V b1
+    u F1 F2 kappa p rho nu omega Q K0 C V b1 xi0 sM C2 kappa2 Q2 [eps2 s-2]
 
-A final upper endpoint of zero denotes (1-r)/r. The three labels begin at rows 1, 12 and 33. The switching thresholds and conditional branches are in Section 5. The test on each branch includes its endpoints.
+A final upper endpoint of zero denotes (1-r)/r. The four labels occupy rows 1-18, 19-39, 40-50 and 51-128. The test on each band includes its endpoints.
 
-- `proof/data_check.py` compares the printed table `proof/table.tex` with the data and checks the analytic root bracket of Section 7.3. The paper prints the same values in Appendix B. In the `proof/` folder, running it with `--render` regenerates `table.tex`.
-- `proof/startup.py` and `proof/delay.py` check the adversarial families of Sections 7.1 and 7.4. `proof/optimal.py` uses the startup payoff entries to verify both exact LP values of Theorem 4 and the 1/400 stability calculation.
-- `proof/obstruction.py` and the two tables `proof/failed_018825.txt` and `proof/failed_01882.txt` preserve the failed estimates at 0.18825 and 0.18820 (Section 8.2). They constrain specific proof methods and coefficients.
-- `proof/shift_tests.py` provides regression tests of the shift and of the price identities of the main proof (Section 4); their proofs are analytic. Theorem 2 (Section 6) is proved analytically and is not tested by a program. `proof/extra_checks.py` checks the global error and the effect of the sharper integral at one failed trial.
-- `proof/regrets.py` checks nonnegativity, unit mass and dimensions, then reports both regrets exactly. Pass a JSON object with A, B, x and y. Use integers or quoted fractions. The examples below reproduce the fixed-row repair of Section 3.2.
+- `proof/display.py` compares the printed table `proof/table.tex` with the data. The paper prints the same values in Annex E.
+- `proof/delay.py` checks the four-row game of Annex C.1.
+- `proof/obstruction.py`, `proof/obstruction_alt.py` and `proof/diag.py` compute the lower bounds of Theorems 2 and 3 (Annexes B.4 and B.5). They constrain specific proof methods and coefficients.
+- `proof/prior73.txt`, `proof/failed_low.txt`, `proof/reject_low.py` and `proof/stress.py` preserve and check the two earlier failed attempts of Annex B.3.
+- `proof/prefix_comparison.py` and `proof/suffix_comparison.py` compute the two tests of Annex B.2.
+- `proof/compare_prices.py`, `proof/check_forecast.py`, `proof/auditforecast.py`, `proof/suffix_test.py` and `proof/integral_test.py` are regression tests of the price, predictor and integral formulas; the proofs of these formulas are analytic. `proof/audit-forecasts.md` describes the predictor tests.
+- `proof/regrets.py` checks nonnegativity, unit mass and dimensions, then reports both regrets exactly. Pass a JSON object with A, B, x and y, using integers or quoted fractions, for example `python3 -B proof/regrets.py proof/profile.json`.
 
-      python3 proof/regrets.py proof/repair_before.json
-      python3 proof/regrets.py proof/repair_after.json
+## Optional: reassembling the table
 
-  The examples give row regrets 1/5 and 753/4000, respectively, with zero column regret in both cases.
+    sh search/replay.sh
 
-## Optional checks of earlier calculations and of public work
+reassembles the 128 rows from saved floating-point proposals and compares them byte for byte with `proof/bands.txt`. It certifies nothing; see `search/README.md`. The optional historical fitting programs in `search/` (including the C++ files) need NumPy, SciPy and a C++ compiler and are not needed for the proof.
 
-Each command below is independent of the main verification.
+## Files
 
-    sh parallel/check.sh > parallel-replay.log
-    diff -u parallel/replication.log parallel-replay.log
-    sh benchmarks/check.sh
-    sh discovery/run.sh
-
-- `prior/` holds the programs, data and logs of an earlier calculation of ours with the constant 0.18875. The archive of that calculation is not included; its programs, data, logs, licence notice and manifest are kept unchanged in `prior/regret-018875/` (its manuscript, bibliography, PDF and README are left out). Therefore `prior/check.sh` and `prior/regret-018875/check.sh` are kept as they were but cannot run as is: the first checks the SHA-256 of the archive, and the second starts with `data_check.py`, which needs the printed table `table.tex` of that earlier text. What a reader can still run, from `prior/regret-018875/`:
-
-      sha256sum -c --ignore-missing SHA256SUMS
-      python3 -B regrets.py
-      python3 -B delay.py
-      python3 -B startup.py
-      python3 -B certify.py bands.txt .18875 .261 .001 .03 .069 .85 .44999 .82999 .00001 .117 .041 .45 .68 .026
-      python3 -B -O independent_sec.py bands.txt .18875 .261 .001 .03 .069 .85 .44999 .82999 .00001 .117 .041 .45 .68 .026
-
-  The first line checks the kept files against the manifest of the archive. The other five commands are those of `prior/regret-018875/check.sh` after `data_check.py`; their output, in this order, should equal `replication.log` (the same as `prior/replayed.log`) from its second line on; the first line of that log is the output of `data_check.py`. From `prior/`, the separate scalar audit is
-
-      python3 -B audit_scalar.py regret-018875/bands.txt .18875 .261 .001 .03 .069 .85 .44999 .82999 .00001 .117 .041 .45 .68 .026
-
-  and its output should equal `prior/audit_scalar.log`.
-- `parallel/` contains the programs, data and logs of a separate calculation of ours with the constant 0.1889 (its manuscript, bibliography and build script are left out; `rows.tex`, the printed table read by `check_table.py`, is kept). `parallel/check.sh` runs as is.
-- `benchmarks/` contains selected checks of public work: Cogentic, Gondauri, Kadlec and Wu and Peng. Appendix A of the paper describes the extent of each check. The script uses SymPy 1.14.0, mpmath 1.3.0 and GNU g++ 14.2.0 with C++17 and the undefined behavior sanitizer. **It runs one program of other authors:** `benchmarks/wu/upstream_verify.py`, an unmodified copy of `verify.py` of Wu and Peng from https://github.com/zxcipo753/bimatrix-epsilon-nash-01938 at commit ca769579d467 (Zenodo doi:10.5281/zenodo.25370009), copyright 2026 Peiwei Wu and Qian Peng, MIT License (`benchmarks/wu/LICENSE`). See `benchmarks/gondauri/README.md` for the separate replay of Gondauri's own archive, which is not included here and which runs that author's programs; only the independent checks are needed by the script.
-- `discovery/` uses GNU g++ 14.2.0, NumPy 2.3.5, SciPy 1.17.0 and CPython 3.12.16 to refit the trial tables. It compiles a local shared library and creates working files in that folder. It matches the three archived trial tables on the reference platform. Different machines and LP tie rules can affect the fit. This optional search cannot certify any theorem.
-- `supplied/` contains the original manifest and the reference logs of the first version of the 0.18825 calculation, kept for provenance. The paths named in the manifest describe that first version; use `SHA256SUMS` in this folder to check the present files. All 52 checksums of that first version matched, and its unmodified proof log was reproduced before the present version was made. The archive of that first version had SHA-256 67e1cbee3790920ed21aa92dfe145b279e0b6d463b1e7dcc6287736341d14c54.
-
-The revised independent checker replaces an obsolete 0.135 tail-length check with 0.20. The table regeneration includes the cross-reference label. The certificate, coefficient search and proof parameters are unchanged. The main log includes the additional tests. The files that come from other authors, with their licences, are listed in `../THIRD_PARTY.md`.
-
-## The paper
-
-The LaTeX source of the paper is `../paper/beyond_019_toward_018.tex`, one file with the reference list inside. Run pdfLaTeX three times on it; no BibTeX is needed.
+`SHA256SUMS` lists the SHA-256 digest of every file in this folder. The file `proof/LICENSE-Wu-Peng.txt` is the MIT notice of Wu and Peng for the adapted text (see `../THIRD_PARTY.md`).

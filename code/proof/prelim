@@ -1,0 +1,19 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+. ./params
+python3 -B display.py
+python3 -B regrets.py
+python3 -B delay.py
+python3 -B reject_low.py
+python3 -B obstruction.py
+python3 -B -O obstruction_alt.py
+for target in .18673 .1866 .1865 .186 .18599; do python3 -B stress.py "$target"; done
+python3 -B compare_prices.py
+python3 -B check_forecast.py
+python3 -B auditforecast.py
+python3 -B diag.py
+python3 -B suffix_test.py "$@"
+python3 -B prefix_comparison.py "$@"
+python3 -B suffix_comparison.py "$@"
+python3 -B integral_test.py "$@"

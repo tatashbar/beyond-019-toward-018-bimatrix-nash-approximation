@@ -4,7 +4,7 @@ from pathlib import Path
 import json
 import sys
 
-BOUND = F(753, 4000)
+BOUND = F(18630, 100000)
 
 def rational(t):
     if type(t) not in (str, int, F):
@@ -50,4 +50,4 @@ if __name__=='__main__':
         data=json.loads(Path(sys.argv[1]).read_text(),parse_float=F)
         a,b=regrets(**data)
         print('row regret',a,'column regret',b,'exact equilibrium',max(a,b)==0,
-              'meets 753/4000',max(a,b)<=BOUND)
+              'meets 18630/100000',max(a,b)<=BOUND)
