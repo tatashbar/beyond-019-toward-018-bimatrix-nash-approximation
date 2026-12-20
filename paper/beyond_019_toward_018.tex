@@ -21,6 +21,25 @@
 \newcommand{\R}{\mathbb R}
 \newcommand{\pos}[1]{\left[#1\right]_{+}}
 \newcommand{\eps}{\varepsilon}
+% The parts that follow or adapt Wu and Peng (2026); one list, printed in Section 3.1, Section 10 and Appendix C.
+\newcommand{\adaptedparts}{in Section~\ref{sec:approx}, the nested windows with their parameters, the statement of
+the repair and of the fixed-row test with its failure inequality~\eqref{eq:fail}, both due to Cogentic
+(2026) and stated here as Wu and Peng state them, the initialization and the transposed tests with
+their cut and active-column inequalities, and the reference trace, that is, the form of the
+prediction~\eqref{eq:pred}; in Section~\ref{sec:reduction}, the projection arguments, namely the set-up of a
+failed run with its window averages and aligned block projections, the aligned-projection estimate
+(Lemma~\ref{lem:proj}, their Lemma~5) with its proof and the monotonicity lemma for nested projections (their
+Lemma~7, in the paragraph ``A monotonicity fact about nested projections'') with its proof, and with them the scale
+coordinate with its two fast intervals, its tail and the coefficients $U,V,W,A,P$, the averaging of the earlier
+failures against a current column with the estimate~\eqref{eq:before} and its accounting of errors, the change of
+time coordinates that leads to~\eqref{eq:bulk}, the form of the resulting inequality~\eqref{eq:err}, and the
+triangle estimate on the tail (in the paragraph ``How much the column coefficient can be shifted''); in
+Section~\ref{sec:boost-heads}, the reduction to three scalar means with the treatment of each fast interval
+(around~\eqref{eq:fast-b}) and the interpolation over boxes with its curvature constants; and in
+Section~\ref{sec:profile-obstruction}, the set-up of the limitation with the coefficients $A$ and $W$, which
+follows their Section~10}
+\newcommand{\adaptedcredit}{These parts follow or adapt the work of Peiwei Wu and Qian Peng (Wu and Peng, 2026),
+Copyright (c) 2026 Peiwei Wu and Qian Peng, and are used under the MIT License}
 \allowdisplaybreaks[2]
 \renewcommand{\labelitemi}{$\bullet$}
 \makeatletter   % title footnote marks: *, dagger, double dagger
@@ -29,7 +48,7 @@
 \title{Beyond 0.19, Toward 0.18\\[0.6ex] \large Polynomial-Time Approximation of Bimatrix Nash Equilibria}
 \author{Tohid Atashbar\thanks{ORCID 0009-0006-9907-2777. The views expressed in this paper are those of the
 author and do not necessarily represent the views of the IMF, its Executive Board, or IMF management.}}
-\date{Version 1.0, 20 December 2026}
+\date{Version 1.0.1, 20 December 2026}
 
 \begin{document}
 \maketitle
@@ -253,7 +272,9 @@ among three values of $V$ using only information already available at
 the time of the query. The table of 83 bands plays no part in this choice.
 
 \subsection{Parameters and notation}
-The security test, the repair and the fixed-row linear program come from Cogentic (2026, Lemma 2.3). The transposed tests with their cut and active-column inequalities, the reference trace, the nested windows, the two fast intervals, the aligned-projection estimate (Lemma~\ref{lem:proj} below, their Lemma 5) and the monotonicity lemma for nested projections (their Lemma 7), with their proofs, come from Wu and Peng (2026, Sections 2--6); we restate them in our notation and adapt their text under the MIT License. The conditional centering of Section~\ref{sec:boost-heads} extends their conditioning on coarser block projections (their Lemma 7 and Section 6.1). A second LP at a dual response also appears in hhaa0716 (2026), with different weights and only the primary response stored. Here we store a slope-dependent mixture of two responses.
+The security test, the repair and the fixed-row linear program come from Cogentic (2026, Lemma 2.3). The transposed tests with their cut and active-column inequalities, the reference trace, the nested windows, the two fast intervals, the aligned-projection estimate (Lemma~\ref{lem:proj} below, their Lemma 5) and the monotonicity lemma for nested projections (their Lemma 7), with their proofs, come from Wu and Peng (2026, Sections 2--6); we restate them in our notation and adapt their text under the MIT License.
+The parts of this paper that follow or adapt their text and formulas are: \adaptedparts. \adaptedcredit, which is reproduced in full in Appendix~\ref{app:licence}.
+The conditional centering of Section~\ref{sec:boost-heads} extends their conditioning on coarser block projections (their Lemma 7 and Section 6.1). A second LP at a dual response also appears in hhaa0716 (2026), with different weights and only the primary response stored. Here we store a slope-dependent mixture of two responses.
 
 Write $R,C$ for row and column payoffs. In this section $m$ denotes a
 mass and $L$ a slope bound. Use the following \emph{fixed} constants.
@@ -3323,6 +3344,37 @@ Row & $u$ & $F_1$ & $F_2$ & $\kappa$ & $p$ & $\rho$ & $\nu$ & $\omega$\\
  & \multicolumn{3}{l}{977043/3247000} & 4.05548343 & .009 & .069 & .2499948 & \\
 \end{longtable}}
 
+\section{Licence notice for adapted material}\label{app:licence}
+Parts of this paper follow or adapt text and formulas of Wu and Peng (2026), from the file \mbox{\prog{main.tex}} of their
+repository at commit \texttt{ca769579d467}: \adaptedparts. \adaptedcredit, whose complete text, with the copyright
+notice and the permission notice, is reproduced here. Copies of the notice are kept in
+\prog{code/benchmarks/wu/LICENSE} and \prog{code/proof/LICENSE-Wu-Peng.txt}.
+{\small
+\begin{verbatim}
+MIT License
+
+Copyright (c) 2026 Peiwei Wu and Qian Peng
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+\end{verbatim}
+}
+
 \setcounter{section}{9}
 \renewcommand{\thesection}{\arabic{section}}
 \section{How this work was carried out}\label{sec:how}
@@ -3427,15 +3479,15 @@ work in Appendix~\ref{app:sources} (\prog{benchmarks/check.sh}, which needs SymP
 runs one program of Wu and Peng, \prog{benchmarks/wu/upstream_verify.py}) and the floating-point parameter
 search (\prog{discovery/run.sh}, which needs \texttt{g++}, NumPy and SciPy and certifies nothing). Their saved
 outputs are in the same folders, and \prog{code/SHA256SUMS} lists the digests of the files.
-\prog{THIRD_PARTY.md} names the files that come from other authors. Parts of Section~\ref{sec:approx} adapt
-text and formulas from Wu and Peng (2026) under their MIT License, copyright 2026 Peiwei Wu and Qian Peng; the
-notice is kept in \prog{code/proof/LICENSE-Wu-Peng.txt}.\par}
+\prog{THIRD_PARTY.md} names the files that come from other authors. Parts of this paper follow or adapt
+text and formulas of Wu and Peng (2026): \adaptedparts. \adaptedcredit, which is reproduced in full in
+Appendix~\ref{app:licence}; the notice is also kept in \prog{code/proof/LICENSE-Wu-Peng.txt}.\par}
 
 \textbf{Earlier work:} The algorithm and its proof build on public work. The security tests, the fixed-row
 linear-programming test with its repair to $1/5$, and the averaging of failure inequalities over a history of
 strategies are those of Cogentic (2026). The averaging method with transposed tests at each pure column, and
 the decomposition into two groups of short windows and one group of long windows, are those of Wu and Peng
-(2026). In Section~\ref{sec:approx} the security test, the repair and the
+(2026). In Sections~\ref{sec:approx} and~\ref{sec:reduction} the security test, the repair and the
 fixed-row linear program are those of Cogentic (2026, Lemma 2.3); the transposed tests with their cut and
 active-column inequalities, the reference trace, the aligned-projection estimate (Lemma~\ref{lem:proj}, their
 Lemma 5) and the monotonicity lemma for nested projections (their Lemma 7), with their proofs, are those of Wu and

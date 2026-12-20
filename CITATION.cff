@@ -5,7 +5,7 @@ authors:
   - family-names: "Atashbar"
     given-names: "Tohid"
     orcid: "https://orcid.org/0009-0006-9907-2777"
-version: "1.0"
+version: "1.0.1"
 date-released: "2026-12-20"
 license: CC-BY-4.0
 repository-code: "https://github.com/tatashbar/beyond-019-toward-018-bimatrix-nash-approximation"

@@ -44,9 +44,11 @@ SOFTWARE.
 
 - code/benchmarks/wu/upstream_verify.py: unmodified copy of verify.py of Peiwei Wu and Qian Peng
   (commit ca769579d467), Copyright (c) 2026 Peiwei Wu and Qian Peng, MIT License (code/benchmarks/wu/LICENSE).
-- The Table 1 data of Wu and Peng in code/benchmarks/wu/, and the parts of Section 3 of the paper that adapt
-  their text and formulas: Copyright (c) 2026 Peiwei Wu and Qian Peng, MIT License (code/benchmarks/wu/LICENSE,
-  code/proof/LICENSE-Wu-Peng.txt).
+- The Table 1 data of Wu and Peng in code/benchmarks/wu/, and the parts of Sections 3, 4, 5.1 and 7.3 of the
+  paper that follow or adapt their text and formulas, including the projection arguments of Section 4 (the
+  parts are listed in Section 3.1, Section 10 and Appendix C of the paper): Copyright (c) 2026 Peiwei Wu and
+  Qian Peng, MIT License (code/benchmarks/wu/LICENSE, code/proof/LICENSE-Wu-Peng.txt). The notice is reproduced
+  in full in Appendix C of the paper.
 - code/benchmarks/gondauri/constants.txt and the two logs of Gondauri's programs: Davit Gondauri, CC BY 4.0
   (https://doi.org/10.5281/zenodo.24614867).
 See THIRD_PARTY.md for the details.
