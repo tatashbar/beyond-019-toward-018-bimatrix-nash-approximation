@@ -71,4 +71,8 @@ The views expressed are those of the author and do not necessarily represent the
 
 Text and saved outputs of the author: CC BY 4.0. Programs of the author: MIT. See `LICENSE`. Files that come from other authors keep their own licence; see `THIRD_PARTY.md`.
 
+## How to cite
+
+Atashbar, T. (2026). *Beyond 0.19, Toward 0.18: Polynomial-Time Approximation of Bimatrix Nash Equilibria.* Version 1.1, 20 December 2026. https://doi.org/10.5281/zenodo.25448540 (all versions); https://github.com/tatashbar/beyond-019-toward-018-bimatrix-nash-approximation. See `CITATION.cff`.
+
 > This repository is part of the **experiments** I run in [my AI Studio](https://github.com/tatashbar/Economic-Modeling-Studio) using different AI models. I choose each problem, propose an approach, and guide the work step by step. I follow the main reasoning and decide whether to accept it, reject it, or suggest an alternative. I generally review the text and code at a high level, looking more closely when needed. So if you ask me about a specific detail later, I'll probably need to revisit it to refresh my memory. Any errors are mine. The results have not yet been peer reviewed.
